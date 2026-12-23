@@ -94,8 +94,8 @@ limits are partly guesses.
 
 Before the first hardware test:
 
--   [ ] Agree on the message format, joint IDs and units
--   [ ] Decide who writes the ESP32 firmware
--   [ ] Check the servo models on their labels and choose the power
-    supply
--   [ ] Test one unloaded servo before connecting any joint
+ Agree on the message format, joint IDs and units
+ Decide who writes the ESP32 firmware
+ Check the servo models on their labels and choose the power
+ supply
+ Test one unloaded servo before connecting any joint
