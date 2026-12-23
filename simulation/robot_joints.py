@@ -1,7 +1,12 @@
+"""Move every joint of the robot in PyBullet.
+"""
+#full robot loads in PyBullet; 21 movable joints, sensor gears hidden.
+
 import json
 import math
-import re
+import struct
 import time
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pybullet as p
@@ -9,7 +14,8 @@ import pybullet as p
 HERE = Path(__file__).resolve().parent
 URDF = HERE / "maitreyi.urdf"      # used if present, else the first .urdf found
 CONFIG = HERE / "joints.json"      # joint limits, edit this after the first run
-SKIP_WORDS = ["gear"]              # joints with these words in the name are hidden
+CELL = 0.001                       # mesh detail in metres; delete _light after changing it
+SKIP_WORDS = ["gear", "revolute"]            # joints with these words in the name are hidden
 
 joints = {}  # name -> {"id": int, "lower": float, "upper": float}
 
@@ -23,20 +29,51 @@ def find_urdf():
     return found[0]
 
 
+def lighten(source, cell):
+    """Save a lower-detail copy of a binary STL by merging points closer than about `cell`."""
+    target = HERE / "_light" / source.name
+    if target.exists():
+        return target
+    data = source.read_bytes()
+    count = struct.unpack("<I", data[80:84])[0] if len(data) >= 84 else 0
+    if len(data) != 84 + 50 * count:
+        return source                      # not a binary STL, use it as it is
+    seen, out = set(), []
+    for tri in struct.iter_unpack("<12fH", data[84:]):
+        keys = [tuple(round(v / cell) for v in tri[i:i + 3]) for i in (3, 6, 9)]
+        shape = frozenset(keys)
+        if len(shape) < 3 or shape in seen:
+            continue                       # triangle collapsed or repeated
+        seen.add(shape)
+        points = [k * cell for key in keys for k in key]
+        out.append(struct.pack("<12fH", *tri[:3], *points, 0))
+    target.parent.mkdir(exist_ok=True)
+    target.write_bytes(bytes(80) + struct.pack("<I", len(out)) + b"".join(out))
+    return target
+
+
 def fix_mesh_paths(urdf):
-    """Replace package:// mesh paths with the real file locations."""
-    files = {f.name: f for f in HERE.rglob("*") if f.is_file()}
+    """Point the URDF at lighter meshes and leave out the screws.
 
-    def swap(match):
-        name = match.group(1).replace("\\", "/").split("/")[-1]
-        if name not in files:
-            print("Missing mesh:", name)
-            return match.group(0)
-        return f'filename="{files[name].as_posix()}"'
-
-    text = urdf.read_text(encoding="utf-8")
+    The full model is too detailed for the PyBullet window to draw every part.
+    """
+    files = {f.name: f for f in HERE.rglob("*.stl") if f.parent.name != "_light"}
+    tree = ET.parse(urdf)
+    for link in tree.getroot().findall("link"):
+        for tag in ("visual", "collision"):
+            for part in link.findall(tag):
+                mesh = part.find("geometry/mesh")
+                if mesh is None:
+                    continue
+                name = mesh.get("filename").replace("\\", "/").split("/")[-1]
+                if "screw" in name.lower():
+                    link.remove(part)
+                elif name not in files:
+                    print("Missing mesh:", name)
+                else:
+                    mesh.set("filename", lighten(files[name], CELL).as_posix())
     fixed = urdf.parent / "_fixed.urdf"
-    fixed.write_text(re.sub(r'filename="([^"]+)"', swap, text), encoding="utf-8")
+    tree.write(fixed, encoding="utf-8")
     return fixed
 
 

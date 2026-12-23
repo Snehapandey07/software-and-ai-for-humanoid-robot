@@ -1,0 +1,122 @@
+{
+  "revolute_1_3": [
+    -1.57,
+    1.57
+  ],
+  "body_1_to_leg_1_right": [
+    -1.57,
+    1.57
+  ],
+  "leg_1_right_to_leg_2_right": [
+    -1.57,
+    1.57
+  ],
+  "revolute_2_2": [
+    -1.57,
+    1.57
+  ],
+  "leg_2_right_to_leg_3_right": [
+    -1.57,
+    1.57
+  ],
+  "leg_3_right_to_leg_4_right": [
+    -2.35619,
+    8.88178e-16
+  ],
+  "body_1_to_leg_1_left": [
+    -1.57,
+    1.57
+  ],
+  "leg_1_left_to_leg_2_left": [
+    -1.57,
+    1.57
+  ],
+  "leg_2_left_to_leg_3_left": [
+    -1.57,
+    1.57
+  ],
+  "leg_3_left_to_leg_4_left": [
+    -1.57,
+    1.57
+  ],
+  "revolute_1_2": [
+    -1.57,
+    1.57
+  ],
+  "body_1_to_body_2": [
+    -1.57,
+    1.57
+  ],
+  "body_2_to_body_3": [
+    -1.57,
+    1.57
+  ],
+  "body_3_to_body_4": [
+    -1.57,
+    1.57
+  ],
+  "head_yaw": [
+    -1.57,
+    1.57
+  ],
+  "head_pitch": [
+    -1.57,
+    1.57
+  ],
+  "body_4_to_hand_1_left": [
+    -1.57,
+    1.57
+  ],
+  "hand_1_left_to_hand_2_left": [
+    0.0,
+    3.14159
+  ],
+  "revolute_2_1": [
+    -1.57,
+    1.57
+  ],
+  "hand_2_left_to_hand_3_left": [
+    -1.5708,
+    1.5708
+  ],
+  "hand_3_left_to_hand_4_left": [
+    -1.5708,
+    1.5708
+  ],
+  "body_4_to_hand_1_right": [
+    -1.57,
+    1.57
+  ],
+  "hand_1_right_to_hand_2_right": [
+    -3.14159,
+    1.5099e-14
+  ],
+  "hand_2_right_to_hand_3_right": [
+    -1.5708,
+    1.5708
+  ],
+  "hand_3_right_to_hand_4_right": [
+    -1.57,
+    1.57
+  ],
+  "revolute_1_1": [
+    -1.57,
+    1.57
+  ],
+  "revolute_1": [
+    -1.57,
+    1.57
+  ],
+  "revolute_2": [
+    -1.57,
+    1.57
+  ],
+  "revolute_1_4": [
+    -1.57,
+    1.57
+  ],
+  "revolute_2_3": [
+    -1.57,
+    1.57
+  ]
+}
